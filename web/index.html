@@ -18,6 +18,21 @@
   <main class="layout">
     <section class="panel controls" aria-labelledby="h-input">
       <h2 id="h-input"><span class="step">1</span> Load a VS Code theme</h2>
+      <div class="import">
+        <label for="ref">Theme link, or <code>publisher.extension</code></label>
+        <div class="row nowrap">
+          <input id="ref" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://vscodethemes.com/e/… or open-vsx.org/extension/…">
+          <button type="button" id="import" class="btn primary">Import</button>
+        </div>
+        <label for="variant" id="variant-label" hidden>This extension has several themes:</label>
+        <select id="variant" hidden></select>
+        <p class="hint">Browse <a href="https://vscodethemes.com/" target="_blank" rel="noopener">vscodethemes.com</a>
+          or <a href="https://open-vsx.org/?category=Themes" target="_blank" rel="noopener">Open VSX themes</a>,
+          then paste the theme page's address here. Themes download from Open VSX, straight into this page.</p>
+        <p id="import-status" class="status" role="status"></p>
+      </div>
+      <p class="or">or use a theme file</p>
       <label class="drop" id="drop">
         <input type="file" id="theme-file" accept=".json,.jsonc,application/json">
         <span>Drop a theme <code>.json</code> here, or <u>choose a file</u></span>

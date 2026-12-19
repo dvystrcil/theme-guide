@@ -17,7 +17,10 @@ VS Code theme (.json / .jsonc)  →  roles  →  target (Fluidd custom.css, …)
 
 ## Quick start: Fluidd
 
-**In the browser:** open the theme page (`web/`). Drop in a VS Code theme, check the preview, and
+**In the browser:** open the theme page (`web/`). Paste a theme's link from
+[vscodethemes.com](https://vscodethemes.com/) or [Open VSX](https://open-vsx.org/?category=Themes),
+or a bare `publisher.extension`. The page downloads the extension from Open VSX and lets you pick a
+variant if it has several. You can also drop in a theme `.json`. Check the preview, then
 download `custom.css`. The page can also send it straight to your printer. It reads the printer's
 current `custom.css` first and only adds or replaces the theme-guide block. To run the page
 yourself:
@@ -61,6 +64,13 @@ These come from untangling a community Fluidd theme. Each one fixes a problem we
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+Theme import (`web/vsix.js`) is ported from fc-viewer's server-side importer, with the same
+limits: Open VSX hosts only (checked again after redirects), capped downloads and members, paths
+kept inside `extension/`, and nothing from the extension runs. It uses Open VSX only. The VS Code
+Marketplace is left out because its terms of use are understood to limit downloads to
+Microsoft's own products (**unverified**; check before adding it). Its tests are
+`tests/web/vsix.test.mjs`, which build `.vsix` files in memory and use a fake `fetch`.
 
 `tests/test_web_parity.py` runs the browser modules (`web/roles.js`, `web/fluidd.js`) under Node
 and checks they give byte-identical results to the Python ones for every fixture, so the page and

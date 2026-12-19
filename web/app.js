@@ -3,6 +3,7 @@
 // and then only to the Moonraker address the user typed.
 import { ROLES, loadTheme, vscodeToRoles } from './roles.js';
 import { render, apply, START } from './fluidd.js';
+import { parseRef, importFromOpenVsx, loadTheme as loadVsixTheme, preselect } from './vsix.js';
 
 const $ = (id) => document.getElementById(id);
 const HEX6 = /^#[0-9a-f]{6}$/;
@@ -75,6 +76,65 @@ function wireDrop(labelId, inputId, onText) {
     read(e.dataTransfer.files[0]);
   });
 }
+
+// ---- import from a theme site (Open VSX) -------------------------------------------------
+let imported = null;  // { vsix, themes, version, license, page, ref }
+
+async function showVariant(index) {
+  const status = $('import-status');
+  try {
+    const t = await loadVsixTheme(imported.vsix, index);
+    theme = vscodeToRoles(t);
+    const lic = imported.license ? `, licence ${imported.license}` : '';
+    setStatus(status, `Loaded “${theme.name}” from Open VSX (${imported.ref}${imported.version ? ' ' + imported.version : ''}${lic}).`, 'ok');
+    setStatus($('theme-status'), '');
+    paint();
+  } catch (e) {
+    setStatus(status, e.message, 'err');
+  }
+}
+
+$('import').addEventListener('click', async () => {
+  const status = $('import-status');
+  const select = $('variant');
+  select.hidden = true;
+  $('variant-label').hidden = true;
+  let ref;
+  try {
+    ref = parseRef($('ref').value);
+  } catch (e) {
+    setStatus(status, e.message, 'err');
+    return;
+  }
+  setStatus(status, `Downloading ${ref.pub}.${ref.ext} from Open VSX…`);
+  $('import').disabled = true;
+  try {
+    imported = { ...(await importFromOpenVsx(ref.pub, ref.ext)), ref: `${ref.pub}.${ref.ext}` };
+  } catch (e) {
+    const hint = /not on Open VSX/.test(e.message) ? ' Some themes are only on the VS Code Marketplace: download the theme file there and use the file option below.' : '';
+    setStatus(status, e.message + '.' + hint, 'err');
+    imported = null;
+    return;
+  } finally {
+    $('import').disabled = false;
+  }
+  const chosen = preselect(imported.themes, ref.slug);
+  if (imported.themes.length > 1) {
+    select.replaceChildren(...imported.themes.map((t) => {
+      const o = document.createElement('option');
+      o.value = String(t.index);
+      o.textContent = t.label;
+      return o;
+    }));
+    select.value = String(chosen ?? imported.themes[0].index);
+    select.hidden = false;
+    $('variant-label').hidden = false;
+  }
+  await showVariant(chosen ?? imported.themes[0].index);
+});
+
+$('ref').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('import').click(); });
+$('variant').addEventListener('change', () => imported && showVariant(Number($('variant').value)));
 
 wireDrop('drop', 'theme-file', useThemeText);
 wireDrop('drop-css', 'css-file', (text, name) => {
