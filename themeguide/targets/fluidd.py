@@ -80,7 +80,7 @@ def render(theme: dict, layout: bool = False) -> str:
 def _marker_lines(css: str, marker: str) -> list[int]:
     """offsets of lines that consist of the marker alone; marker text inside a rule doesn't count"""
     hits, pos = [], 0
-    for line in css.splitlines(keepends=True):
+    for line in re.findall(r"[^\n]*\n|[^\n]+$", css):  # \n only, as web/fluidd.js does
         if line.strip() == marker:
             hits.append(pos)
         pos += len(line)
