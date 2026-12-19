@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>theme-guide: VS Code theme → Fluidd</title>
+  <meta name="description" content="Turn any VS Code colour theme into a Fluidd custom.css. Runs in your browser; nothing is uploaded unless you send it to your printer.">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="dot" aria-hidden="true"></span> theme-guide</div>
+    <p class="tagline">Any VS Code colour theme → a Fluidd theme. Runs in your browser.</p>
+    <a class="repo" href="https://github.com/dvystrcil/theme-guide">Source &amp; spec</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls" aria-labelledby="h-input">
+      <h2 id="h-input"><span class="step">1</span> Load a VS Code theme</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="theme-file" accept=".json,.jsonc,application/json">
+        <span>Drop a theme <code>.json</code> here, or <u>choose a file</u></span>
+      </label>
+      <details>
+        <summary>…or paste the theme JSON</summary>
+        <textarea id="theme-paste" rows="6" spellcheck="false" placeholder='{ "name": "My theme", "type": "dark", "colors": { … } }'></textarea>
+        <button type="button" id="use-paste" class="btn">Use pasted theme</button>
+      </details>
+      <p class="hint">Where to find one: in VS Code, run <em>Developer: Generate Color Theme From Current Settings</em> and save the file. Or take <code>themes/*.json</code> from a theme extension.</p>
+      <p id="theme-status" class="status" role="status"></p>
+
+      <h2><span class="step">2</span> Options</h2>
+      <label class="check"><input type="checkbox" id="layout"> Macro buttons fit their label (layout layer)</label>
+      <label class="drop small" id="drop-css">
+        <input type="file" id="css-file" accept=".css,text/css">
+        <span>Optional: your current <code>custom.css</code>, to keep a community theme and add this block after it</span>
+      </label>
+      <p id="css-status" class="status" role="status"></p>
+
+      <h2><span class="step">3</span> Get it onto the printer</h2>
+      <div class="row">
+        <button type="button" id="download" class="btn primary">Download custom.css</button>
+        <button type="button" id="copy" class="btn">Copy</button>
+      </div>
+      <p class="hint">Upload it to <code>.fluidd-theme/</code> in your printer's config folder (Fluidd → Configuration), then reload Fluidd. Match Fluidd's dark mode to the theme.</p>
+
+      <details class="send">
+        <summary>Send straight to the printer</summary>
+        <label for="moonraker">Moonraker address</label>
+        <input id="moonraker" type="url" placeholder="http://printer.local:7125" autocomplete="off">
+        <button type="button" id="send" class="btn">Send to printer</button>
+        <p class="hint">This reads the printer's current <code>custom.css</code> first and only adds or replaces the theme-guide block, so a community theme already there is kept. The printer must list this page's address in Moonraker's <code>cors_domains</code>.</p>
+        <p id="send-status" class="status" role="status"></p>
+      </details>
+    </section>
+
+    <section class="panel preview-panel" aria-labelledby="h-preview">
+      <h2 id="h-preview">Preview <span id="theme-name" class="muted"></span></h2>
+      <div class="fluidd" id="preview" aria-label="Fluidd-style preview">
+        <div class="fl-appbar"><span class="fl-logo" aria-hidden="true"></span> My Printer <span class="fl-spacer"></span><span class="fl-pill">Idle</span></div>
+        <div class="fl-body">
+          <nav class="fl-drawer" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i></nav>
+          <div class="fl-cards">
+            <div class="fl-card">
+              <div class="fl-card-head">Thermals</div>
+              <table class="fl-table">
+                <thead><tr><th>Name</th><th>Power</th><th>Actual</th><th>Target</th></tr></thead>
+                <tbody>
+                  <tr><td>Extruder</td><td>42%</td><td>215.1 °C</td><td>215</td></tr>
+                  <tr class="hover"><td>Heater Bed</td><td>18%</td><td>60.0 °C</td><td>60</td></tr>
+                  <tr><td class="muted">Chamber</td><td class="muted">off</td><td>31.4 °C</td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="fl-card">
+              <div class="fl-card-head">Tool</div>
+              <div class="fl-pad">
+                <div class="row">
+                  <span class="fl-btn primary">⌂ ALL</span><span class="fl-btn primary">⌂ X</span><span class="fl-btn">↑</span><span class="fl-btn">↓</span>
+                </div>
+                <div class="fl-slider"><span style="width:62%"></span><b style="left:62%"></b></div>
+                <div class="row">
+                  <span class="fl-chip info">info</span><span class="fl-chip success">success</span><span class="fl-chip warning">warning</span><span class="fl-chip error">error</span>
+                </div>
+                <p class="fl-text">Body text, <a href="#preview" class="fl-link">a link</a>, and <span class="muted">muted text</span>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Roles</h3>
+      <ul class="swatches" id="swatches"></ul>
+
+      <h3>custom.css</h3>
+      <textarea id="output" rows="12" readonly spellcheck="false" aria-label="Generated custom.css"></textarea>
+    </section>
+  </main>
+
+  <footer class="foot">
+    The mapping follows <a href="https://github.com/dvystrcil/theme-guide/blob/main/docs/roles.md">docs/roles.md</a>.
+    Fluidd details: <a href="https://github.com/dvystrcil/theme-guide/blob/main/docs/targets/fluidd.md">docs/targets/fluidd.md</a>.
+    MIT. Converted themes keep their own licences.
+  </footer>
+</body>
+</html>

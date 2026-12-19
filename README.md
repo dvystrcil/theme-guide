@@ -17,6 +17,21 @@ VS Code theme (.json / .jsonc)  →  roles  →  target (Fluidd custom.css, …)
 
 ## Quick start: Fluidd
 
+**In the browser:** open the theme page (`web/`). Drop in a VS Code theme, check the preview, and
+download `custom.css`. The page can also send it straight to your printer. It reads the printer's
+current `custom.css` first and only adds or replaces the theme-guide block. To run the page
+yourself:
+
+```bash
+python3 -m http.server 8765 -d web     # then open http://localhost:8765
+```
+
+Sending to a printer needs the page's address in Moonraker's `cors_domains`. Browsers also block
+an `https://` page from sending to an `http://` printer, so a hosted https copy of the page can
+only download the file.
+
+**From the command line:**
+
 ```bash
 bin/vscode-theme-to-fluidd.py my-theme.json --css custom.css            # add or update the block
 bin/vscode-theme-to-fluidd.py my-theme.json --css custom.css --layout   # plus opt-in layout tweaks
@@ -46,6 +61,10 @@ These come from untangling a community Fluidd theme. Each one fixes a problem we
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+`tests/test_web_parity.py` runs the browser modules (`web/roles.js`, `web/fluidd.js`) under Node
+and checks they give byte-identical results to the Python ones for every fixture, so the page and
+the CLI cannot drift apart. It is skipped when `node` is not installed.
 
 The fixtures in `tests/fixtures/` are synthetic themes written for this repo.
 The expected role values in the tests were worked out by hand from
