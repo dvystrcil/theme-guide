@@ -1,0 +1,30 @@
+name: Test
+# Every PR and every push to main runs the whole suite: Python unit tests, the Python/JS parity
+# test and the browser-module tests (Node). Public repo, no secrets, no cluster access, so it runs
+# on GitHub-hosted runners (homelab#2377).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # The .vsix test fixtures use zlib.crc32 (Node >= 20.15); pin it rather than trust the image.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests -v 2>&1 | tee unittest.log
+      - name: Assert every test ran and none was skipped
+        # A missing node would skip the parity and browser tests and still print OK.
+        run: |
+          grep -qE '^Ran [1-9][0-9]* tests' unittest.log
+          tail -1 unittest.log | grep -qx 'OK'
+          if grep -q 'skipped' unittest.log; then echo 'some tests were skipped'; exit 1; fi

@@ -165,6 +165,15 @@ function moonrakerBase(raw) {
   return u.origin + u.pathname.replace(/\/+$/, '');
 }
 
+// Only a copy of this page served from the user's own machine or LAN sends to a printer. A hosted
+// copy (GitHub Pages) would need its address in Moonraker's cors_domains, which hands that whole
+// origin the printer; the owner chose not to (2026-12-19). The hosted page offers download instead.
+const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$|\.(local|lan|localhost)$/;
+if (!LOCAL_HOST.test(location.hostname)) {
+  $('send-box').hidden = true;
+  $('send-hosted').hidden = false;
+}
+
 $('moonraker').value = localStorage.getItem(MOONRAKER_KEY) || '';
 
 $('send').addEventListener('click', async () => {
