@@ -35,6 +35,16 @@ class Render(unittest.TestCase):
         for knob in ("--tg-glass-alpha", "--tg-blur", "--tg-radius"):
             self.assertIn(knob, css)
 
+    def test_glass_default_alpha(self):
+        self.assertIn("--tg-glass-alpha: 0.6;", fluidd.render(theme("full-dark.jsonc")))
+
+    def test_background_image_is_tinted_with_bg(self):
+        # Fluidd puts .fluidd-theme/background.* on .v-main as an inline background-image.
+        # luminosity keeps the image's light and dark but takes hue from the bg colour.
+        css = fluidd.render(theme("full-dark.jsonc"))
+        self.assertIn(".theme--dark.v-application .v-main { background-color: var(--tg-bg) !important;"
+                      " background-blend-mode: luminosity; }", css)
+
     def test_layout_layer_is_opt_in(self):
         self.assertNotIn(".app-btn.flex-grow-1", fluidd.render(theme("full-dark.jsonc")))
         self.assertIn(".app-btn.flex-grow-1", fluidd.render(theme("full-dark.jsonc"), layout=True))

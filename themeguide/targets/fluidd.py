@@ -41,12 +41,12 @@ def render(theme: dict, layout: bool = False) -> str:
 {slots}
 }}
 {scope}.v-application {{ color: var(--tg-fg); }}
-{scope}.v-application .v-main {{ background-color: var(--tg-bg); }}
+{scope}.v-application .v-main {{ background-color: var(--tg-bg) !important; background-blend-mode: luminosity; }}
 {scope}.v-data-table > .v-data-table__wrapper > table > tbody > tr:hover:not(.v-data-table__expanded__content) {{ background: var(--tg-hover) !important; }}
 
 /* ---- shape: glass ---- */
 :root {{
-  --tg-glass-alpha: 0.75;
+  --tg-glass-alpha: 0.6;
   --tg-blur: 12px;
   --tg-radius: 12px;
 }}

@@ -43,11 +43,20 @@ Three more rules are needed because Vuetify hardcodes these colours:
 | Selector | Sets |
 |---|---|
 | `.theme--<type>.v-application` | text colour → `fg` |
-| `.theme--<type>.v-application .v-main` | page background → `bg` |
+| `.theme--<type>.v-application .v-main` | page background → `bg`, and tints the background image (below) |
 | `.theme--<type>.v-data-table … tr:hover` | row hover → `hover` |
 
 **The theme owns the accent.** Fluidd's own "Primary color" setting has no
 effect while the block is present.
+
+### Background image
+
+Fluidd puts `.fluidd-theme/background.*` on `.v-main` as an inline
+`background-image`. The block sets `background-blend-mode: luminosity` there
+with `bg` as the background colour. The image keeps its light and dark shapes
+but takes its colour from `bg`, so a community theme's image follows any
+palette. On the 1.39.0 bench this turned LH Stinger's teal image into
+Retroscope's warm brown.
 
 ## Layer 2: shape (glass)
 
@@ -55,7 +64,7 @@ Three knobs. Edit them in the block, or override them in a rule after it:
 
 | Variable | Default | Does |
 |---|---|---|
-| `--tg-glass-alpha` | `0.75` | how see-through cards are (1 = solid) |
+| `--tg-glass-alpha` | `0.6` | how see-through cards are (1 = solid) |
 | `--tg-blur` | `12px` | blur behind cards, drawer and top bar; menus get 3× |
 | `--tg-radius` | `12px` | card and menu corner radius |
 
@@ -74,7 +83,7 @@ image shows through, blurred.
 |---|---|---|
 | Chart grid and label colours | ECharts draws them from code, by dark/light only (`src/store/charts/getters.ts`) | needs a Fluidd change |
 | File editor syntax colours | Monaco makes up its token class names at runtime | needs a Fluidd change (`setupMonaco.ts` themes) |
-| Background image | it is an image (`.fluidd-theme/background.*`) | pick one that suits the theme |
+| Background image colours | it is an image (`.fluidd-theme/background.*`) | tinted instead: see below |
 
 ## Test bench
 
