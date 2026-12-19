@@ -60,7 +60,11 @@
       </div>
       <p class="hint">Upload it to <code>.fluidd-theme/</code> in your printer's config folder (Fluidd → Configuration), then reload Fluidd. Match Fluidd's dark mode to the theme.</p>
 
-      <details class="send">
+      <p class="hint" id="send-hosted" hidden>To send straight to your printer, run this page on your own computer:
+        <code>python3 -m http.server 8765 -d web</code> in a
+        <a href="https://github.com/dvystrcil/theme-guide">theme-guide</a> checkout, then open
+        <code>http://localhost:8765</code>. If Moonraker's <code>cors_domains</code> allows <code>localhost</code> (many setups do), nothing on the printer needs changing.</p>
+      <details class="send" id="send-box">
         <summary>Send straight to the printer</summary>
         <label for="moonraker">Moonraker address</label>
         <input id="moonraker" type="url" placeholder="http://printer.local:7125" autocomplete="off">

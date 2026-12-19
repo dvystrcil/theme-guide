@@ -17,7 +17,8 @@ VS Code theme (.json / .jsonc)  →  roles  →  target (Fluidd custom.css, …)
 
 ## Quick start: Fluidd
 
-**In the browser:** open the theme page (`web/`). Paste a theme's link from
+**In the browser:** open the theme page at **https://dvystrcil.github.io/theme-guide/** (or run
+it yourself from `web/`). Paste a theme's link from
 [vscodethemes.com](https://vscodethemes.com/) or [Open VSX](https://open-vsx.org/?category=Themes),
 or a bare `publisher.extension`. The page downloads the extension from Open VSX and lets you pick a
 variant if it has several. You can also drop in a theme `.json`. Check the preview, then
@@ -29,9 +30,11 @@ yourself:
 python3 -m http.server 8765 -d web     # then open http://localhost:8765
 ```
 
-Sending to a printer needs the page's address in Moonraker's `cors_domains`. Browsers also block
-an `https://` page from sending to an `http://` printer, so a hosted https copy of the page can
-only download the file.
+**Sending to a printer only works from a copy you run yourself** (`localhost`, `*.local`, `*.lan`).
+Many setups already allow those in Moonraker's `cors_domains` (check yours in `moonraker.conf`); then nothing on the printer changes. The
+hosted page offers download only. Letting it send would mean adding `dvystrcil.github.io` to
+`cors_domains`, which hands every page on that origin the printer, because Moonraker trusts LAN
+clients without a login.
 
 **From the command line:**
 

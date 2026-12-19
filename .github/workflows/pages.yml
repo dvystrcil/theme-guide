@@ -1,0 +1,53 @@
+name: Publish the theme page
+# Publishes web/ (and nothing else in the repo) to GitHub Pages:
+# https://dvystrcil.github.io/theme-guide/
+# The page is tested before it is published. Pattern copied from dvystrcil/vt350 pages.yml.
+on:
+  push:
+    branches: [main]
+    paths:
+      - web/**
+      - themeguide/**
+      - tests/**
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+# One deployment at a time; never cancel one that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests -v 2>&1 | tee unittest.log
+      - name: Assert every test ran and none was skipped
+        run: |
+          grep -qE '^Ran [1-9][0-9]* tests' unittest.log
+          tail -1 unittest.log | grep -qx 'OK'
+          if grep -q 'skipped' unittest.log; then echo 'some tests were skipped'; exit 1; fi
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
