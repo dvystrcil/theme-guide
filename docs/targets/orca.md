@@ -23,10 +23,15 @@ Re-check the keys and their comments when Orca changes that table.
 
 ## Install
 
+**Only the dvystrcil/OrcaSlicer fork reads this file**
+([dvystrcil/OrcaSlicer#13](https://github.com/dvystrcil/OrcaSlicer/issues/13)).
+Stock OrcaSlicer ignores it.
+
 1. Run `bin/vscode-theme-to-orca.py THEME.json -o theme.json`.
-2. Put `theme.json` where the fork's reader looks for it (see the fork).
-3. Turn on Orca's dark mode.
-4. Restart Orca.
+2. Copy `theme.json` into OrcaSlicer's data folder. Help → Show Configuration Folder opens it.
+3. If you start Orca with `--datadir DIR`, copy the file into `DIR` instead.
+4. Turn on Orca's dark mode. Only dark mode is themed.
+5. Restart Orca. It reads the file only at startup.
 
 THEME may also be a local `.vsix` extension. If the extension holds several
 themes, the script lists them; pick one with `--variant N`. The web page
@@ -101,6 +106,8 @@ Why the derived shades:
   three border keys). Stock Orca already shares values the same way.
 
 ## Slots left stock
+
+The table has 41 keys (a commented-out `#F0F0F0` line is not one). 28 are mapped above, and these 13 stay stock:
 
 | Key | Why |
 |---|---|

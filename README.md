@@ -14,7 +14,7 @@ VS Code theme (.json / .jsonc)  →  roles  →  target (Fluidd custom.css, Orca
 
 - [docs/roles.md](docs/roles.md): the roles and the exact rules that pick each one.
 - [docs/targets/fluidd.md](docs/targets/fluidd.md): Fluidd, the Klipper web UI.
-- [docs/targets/orca.md](docs/targets/orca.md): OrcaSlicer's UI chrome in dark mode (needs a build that reads the file).
+- [docs/targets/orca.md](docs/targets/orca.md): OrcaSlicer's UI chrome in dark mode (read only by the dvystrcil/OrcaSlicer fork).
 
 ## Quick start: Fluidd
 
@@ -56,7 +56,8 @@ bin/vscode-theme-to-orca.py my-theme.vsix --variant 0 -o theme.json   # or a loc
 ```
 
 The file overrides OrcaSlicer's dark-mode colour table (`gDarkColors`), so it shows only with
-Orca's dark mode on, and only in a build that reads it. The 3D view and icons stay stock. The web
+Orca's dark mode on, and only in the [dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer/issues/13) fork, which reads it
+at startup from Orca's data folder (Help → Show Configuration Folder, or `--datadir`). The 3D view and icons stay stock. The web
 page has the same download. See [docs/targets/orca.md](docs/targets/orca.md).
 
 ## Principles
