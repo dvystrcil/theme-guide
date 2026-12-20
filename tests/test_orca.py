@@ -58,7 +58,7 @@ class Render(unittest.TestCase):
         d = orca.render(theme("full-dark.jsonc"))["dark_colors"]
         self.assertEqual(d["#EEEEEE"], "#404040")  # separator <- line (panel.border)
         self.assertEqual(d["#DBDBDB"], "#404040")  # input border <- line
-        self.assertEqual(d["#DFDFDF"], "#3E3E3E")  # button bg <- control (#ffffff20 over #202020)
+        self.assertEqual(d["#DFDFDF"], "#3C3C3C")  # button bg <- control (#ffffff20 over #202020)
 
     def test_orca_accent_tints_are_mixes(self):
         t = theme("full-dark.jsonc")
