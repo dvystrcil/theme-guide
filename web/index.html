@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>theme-guide: VS Code theme → Fluidd</title>
-  <meta name="description" content="Turn any VS Code colour theme into a Fluidd custom.css. Runs in your browser; nothing is uploaded unless you send it to your printer.">
+  <title>theme-guide: VS Code theme → Fluidd, OrcaSlicer</title>
+  <meta name="description" content="Turn any VS Code colour theme into a Fluidd custom.css or an OrcaSlicer theme file. Runs in your browser; nothing is uploaded unless you send it to your printer.">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -59,6 +59,12 @@
         <button type="button" id="copy" class="btn">Copy</button>
       </div>
       <p class="hint">Upload it to <code>.fluidd-theme/</code> in your printer's config folder (Fluidd → Configuration), then reload Fluidd. Match Fluidd's dark mode to the theme.</p>
+
+      <h3>OrcaSlicer</h3>
+      <div class="row">
+        <button type="button" id="download-orca" class="btn">Download Orca theme.json</button>
+      </div>
+      <p class="hint">Colours OrcaSlicer's UI chrome in <em>dark mode</em> (also for a light theme). Needs an OrcaSlicer build that reads the file; the 3D view and icons stay stock. See <a href="https://github.com/dvystrcil/theme-guide/blob/main/docs/targets/orca.md">docs/targets/orca.md</a>.</p>
 
       <p class="hint" id="send-hosted" hidden>To send straight to your printer, run this page on your own computer:
         <code>python3 -m http.server 8765 -d web</code> in a
@@ -120,6 +126,7 @@
   <footer class="foot">
     The mapping follows <a href="https://github.com/dvystrcil/theme-guide/blob/main/docs/roles.md">docs/roles.md</a>.
     Fluidd details: <a href="https://github.com/dvystrcil/theme-guide/blob/main/docs/targets/fluidd.md">docs/targets/fluidd.md</a>.
+    OrcaSlicer: <a href="https://github.com/dvystrcil/theme-guide/blob/main/docs/targets/orca.md">docs/targets/orca.md</a>.
     MIT. Converted themes keep their own licences.
   </footer>
 </body>
