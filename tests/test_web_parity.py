@@ -1,4 +1,4 @@
-"""The browser modules (web/roles.js, web/fluidd.js) must give byte-identical results to the
+"""The browser modules (web/roles.js, web/fluidd.js, web/orca.js) must give byte-identical results to the
 Python ones for every fixture, so the page and the CLI can never drift apart."""
 import json
 import pathlib
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from themeguide import roles
-from themeguide.targets import fluidd
+from themeguide.targets import fluidd, orca
 
 ROOT = pathlib.Path(__file__).parent.parent
 FIX = ROOT / "tests" / "fixtures"
@@ -36,6 +36,7 @@ class Parity(unittest.TestCase):
                     self.assertEqual(js["theme"], py)
                     self.assertEqual(js["css"], fluidd.render(py))
                     self.assertEqual(js["cssLayout"], fluidd.render(py, layout=True))
+                    self.assertEqual(js["orca"], orca.dumps(py))
                     self.assertEqual(js["applied"], fluidd.apply(EXISTING, fluidd.render(py, layout=True)))
 
 

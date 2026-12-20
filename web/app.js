@@ -1,8 +1,10 @@
-// The theme-guide page: load a VS Code theme, preview it, export or send Fluidd's custom.css.
+// The theme-guide page: load a VS Code theme, preview it, export or send Fluidd's custom.css,
+// or download an OrcaSlicer theme file.
 // Everything runs in the browser. Nothing leaves the page unless "Send to printer" is used,
 // and then only to the Moonraker address the user typed.
 import { ROLES, loadTheme, vscodeToRoles } from './roles.js';
 import { render, apply, START } from './fluidd.js';
+import { dumps as orcaDumps } from './orca.js';
 import { parseRef, importFromOpenVsx, loadTheme as loadVsixTheme, preselect } from './vsix.js';
 
 const $ = (id) => document.getElementById(id);
@@ -145,12 +147,15 @@ wireDrop('drop-css', 'css-file', (text, name) => {
 $('use-paste').addEventListener('click', () => useThemeText($('theme-paste').value, 'pasted text'));
 $('layout').addEventListener('change', paint);
 
-$('download').addEventListener('click', () => {
-  const url = URL.createObjectURL(new Blob([output()], { type: 'text/css' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: 'custom.css' });
+function download(text, type, name) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: name });
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+}
+
+$('download').addEventListener('click', () => download(output(), 'text/css', 'custom.css'));
+$('download-orca').addEventListener('click', () => download(orcaDumps(theme), 'application/json', 'theme.json'));
 
 $('copy').addEventListener('click', async () => {
   await navigator.clipboard.writeText(output());

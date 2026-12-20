@@ -9,11 +9,12 @@ text, accent, link, hover, status colours…). Then each app (a **target**) maps
 those roles onto its own UI.
 
 ```
-VS Code theme (.json / .jsonc)  →  roles  →  target (Fluidd custom.css, …)
+VS Code theme (.json / .jsonc)  →  roles  →  target (Fluidd custom.css, OrcaSlicer theme.json, …)
 ```
 
 - [docs/roles.md](docs/roles.md): the roles and the exact rules that pick each one.
 - [docs/targets/fluidd.md](docs/targets/fluidd.md): Fluidd, the Klipper web UI.
+- [docs/targets/orca.md](docs/targets/orca.md): OrcaSlicer's UI chrome in dark mode (read only by the dvystrcil/OrcaSlicer fork).
 
 ## Quick start: Fluidd
 
@@ -47,6 +48,18 @@ Upload `custom.css` to `.fluidd-theme/` in your printer's config folder, then
 reload Fluidd. If a `custom.css` is already there (a community theme), the
 block is added at the end. Later runs replace only the block.
 
+## Quick start: OrcaSlicer
+
+```bash
+bin/vscode-theme-to-orca.py my-theme.json -o theme.json        # a theme file
+bin/vscode-theme-to-orca.py my-theme.vsix --variant 0 -o theme.json   # or a local .vsix
+```
+
+The file overrides OrcaSlicer's dark-mode colour table (`gDarkColors`), so it shows only with
+Orca's dark mode on, and only in the [dvystrcil/OrcaSlicer](https://github.com/dvystrcil/OrcaSlicer/issues/13) fork, which reads it
+at startup from Orca's data folder (Help → Show Configuration Folder, or `--datadir`). The 3D view and icons stay stock. The web
+page has the same download. See [docs/targets/orca.md](docs/targets/orca.md).
+
 ## Principles
 
 These come from untangling a community Fluidd theme. Each one fixes a problem we hit.
@@ -75,7 +88,7 @@ Marketplace is left out because its terms of use are understood to limit downloa
 Microsoft's own products (**unverified**; check before adding it). Its tests are
 `tests/web/vsix.test.mjs`, which build `.vsix` files in memory and use a fake `fetch`.
 
-`tests/test_web_parity.py` runs the browser modules (`web/roles.js`, `web/fluidd.js`) under Node
+`tests/test_web_parity.py` runs the browser modules (`web/roles.js`, `web/fluidd.js`, `web/orca.js`) under Node
 and checks they give byte-identical results to the Python ones for every fixture, so the page and
 the CLI cannot drift apart. It is skipped when `node` is not installed.
 
