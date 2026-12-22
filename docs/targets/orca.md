@@ -30,8 +30,25 @@ Stock OrcaSlicer ignores it.
 1. Run `bin/vscode-theme-to-orca.py THEME.json -o theme.json`.
 2. Copy `theme.json` into OrcaSlicer's data folder. Help → Show Configuration Folder opens it.
 3. If you start Orca with `--datadir DIR`, copy the file into `DIR` instead.
-4. Turn on Orca's dark mode. Only dark mode is themed.
+4. Turn on Orca's dark mode. Only dark mode is themed. On Linux and macOS,
+   see [Dark mode on Linux and macOS](#dark-mode-on-linux-and-macos).
 5. Restart Orca. It reads the file only at startup.
+
+### Dark mode on Linux and macOS
+
+Only the Windows build has the "Enable dark Mode" switch in Preferences
+(`#ifdef _WIN32` in `src/slic3r/GUI/Preferences.cpp`). On Linux and macOS,
+Orca sets `dark_color_mode` from the system appearance at every start
+(`wxSystemSettings::GetAppearance().IsDark()` in `GUI_App.cpp`). Stock
+OrcaSlicer does the same. So an edit to `dark_color_mode` in `OrcaSlicer.conf`
+is lost at the next start.
+
+- **macOS:** set the system appearance to Dark.
+- **Linux:** use a dark GTK theme. To make only Orca dark, start it with
+  `GTK_THEME` set to a dark theme that is installed, for example
+  `GTK_THEME=Adwaita:dark orca-slicer` or `GTK_THEME=Yaru-dark` on Ubuntu.
+  Put the variable in the launcher script or the `.desktop` file's `Exec=`
+  line (`Exec=env GTK_THEME=Adwaita:dark …`).
 
 THEME may also be a local `.vsix` extension. If the extension holds several
 themes, the script lists them; pick one with `--variant N`. The web page
