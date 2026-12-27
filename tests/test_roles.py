@@ -149,6 +149,10 @@ class WebPageDefaults(unittest.TestCase):
         for k in STATUS:
             self.assertEqual(re.search(rf"--tg-{k}: (#[0-9a-f]{{6}});", css).group(1), roles.BUILTIN["dark"][k])
 
+    def test_hidden_wins_over_any_display_rule(self):  # `label[for] { display: block }` once showed a hidden label
+        css = (FIX.parent.parent / "web" / "style.css").read_text()
+        self.assertRegex(css, r"(?m)^\[hidden\] \{ display: none !important; \}")
+
 
 if __name__ == "__main__":
     unittest.main()
