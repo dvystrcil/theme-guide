@@ -11,6 +11,7 @@
 :root[data-type="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }  /* or a display rule below would show it */
 body { margin: 0; background: var(--tg-bg); color: var(--tg-fg); line-height: 1.45; transition: background .2s, color .2s; }
 a { color: var(--tg-link); }
 code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .9em; }
