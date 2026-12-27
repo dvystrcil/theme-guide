@@ -86,22 +86,22 @@ export function parseColor(s) {
   return [r, g, b, h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1.0];
 }
 
-const hex = (r, g, b) => '#' + [r, g, b]
+export const toHex = (r, g, b) => '#' + [r, g, b]
   .map((x) => Math.floor(Math.max(0, Math.min(255, x)) + 0.5).toString(16).padStart(2, '0')).join('');
 
 export function over(fg, bg) {
   const f = parseColor(fg);
   const b = parseColor(bg);
   if (!f) return null;
-  if (!b || f[3] >= 1) return hex(f[0], f[1], f[2]);
+  if (!b || f[3] >= 1) return toHex(f[0], f[1], f[2]);
   const a = f[3];
-  return hex(...[0, 1, 2].map((i) => f[i] * a + b[i] * (1 - a)));
+  return toHex(...[0, 1, 2].map((i) => f[i] * a + b[i] * (1 - a)));
 }
 
 export function mix(a, b, t) {
   const x = parseColor(a);
   const y = parseColor(b);
-  return hex(...[0, 1, 2].map((i) => x[i] + (y[i] - x[i]) * t));
+  return toHex(...[0, 1, 2].map((i) => x[i] + (y[i] - x[i]) * t));
 }
 
 export function contrast(a, b) {

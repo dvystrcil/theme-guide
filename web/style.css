@@ -65,8 +65,15 @@ label[for] { display: block; font-size: .85rem; margin-top: .5rem; }
 .swatches b { display: block; font-weight: 600; }
 .swatches code { color: var(--tg-muted); }
 
+.cvd-warning { border: 1px solid var(--tg-fg); border-left-width: 5px; border-radius: 8px; padding: .6rem .8rem; font-size: .85rem; }
+.cvd-warning p, .cvd-warning ul { margin: 0 0 .4rem; }
+.cvd-warning ul { padding-left: 1.2rem; }
+.vision { display: flex; align-items: center; gap: .3rem .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.vision label { margin: 0; }
+.vision select { width: auto; }
+
 /* ---- Fluidd-style preview: drawn only from roles, the same ones the custom.css block uses ---- */
-.fluidd { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--tg-line); background: var(--tg-bg); font-size: .85rem; }
+.fluidd { color: var(--tg-fg); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--tg-line); background: var(--tg-bg); font-size: .85rem; }
 .fl-appbar { display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; background: var(--tg-chrome); font-size: 1rem; }
 .fl-logo { width: 1.2rem; height: 1.2rem; border-radius: 4px; background: var(--tg-accent); }
 .fl-spacer { flex: 1; }

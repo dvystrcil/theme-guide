@@ -3,6 +3,7 @@
 // Everything runs in the browser. Nothing leaves the page unless "Send to printer" is used,
 // and then only to the Moonraker address the user typed.
 import { ROLES, bestTextOn, loadTheme, vscodeToRoles } from './roles.js';
+import { STATUS, simulateRoles, statusWarnings, warningText } from './colorblind.js';
 import { render, apply, START } from './fluidd.js';
 import { dumps as orcaDumps } from './orca.js';
 import { parseRef, importFromOpenVsx, loadTheme as loadVsixTheme, preselect } from './vsix.js';
@@ -23,14 +24,22 @@ function output() {
   return apply(existingCss, render(theme, { layout: $('layout').checked }));
 }
 
+function setRoles(el, roles) {
+  for (const role of ROLES) {
+    const v = roles[role];
+    if (HEX6.test(v)) el.style.setProperty(`--tg-${role.replace(/_/g, '-')}`, v);  // roles.js only writes #rrggbb
+  }
+}
+
+// The preview and the swatches show the chosen vision type. Everything else, the exports included,
+// uses theme.roles.
 function paint() {
   const root = document.documentElement;
-  for (const role of ROLES) {
-    const v = theme.roles[role];
-    if (HEX6.test(v)) root.style.setProperty(`--tg-${role.replace(/_/g, '-')}`, v);  // roles.js only writes #rrggbb
-  }
-  for (const k of ['info', 'success', 'warning', 'error']) {
-    document.querySelector(`.fl-chip.${k}`).style.setProperty('--on', bestTextOn(theme.roles[k]));
+  const shown = simulateRoles(theme.roles, $('vision').value);
+  setRoles(root, theme.roles);
+  setRoles($('preview'), shown);
+  for (const k of STATUS) {
+    document.querySelector(`.fl-chip.${k}`).style.setProperty('--on', bestTextOn(shown[k]));
   }
   root.dataset.type = theme.type;
   $('theme-name').textContent = `— ${theme.name} (${theme.type})`;
@@ -39,7 +48,7 @@ function paint() {
   list.replaceChildren(...ROLES.map((role) => {
     const li = document.createElement('li');
     const sw = document.createElement('i');
-    sw.style.background = theme.roles[role];
+    sw.style.background = shown[role];
     const label = document.createElement('span');
     const b = document.createElement('b');
     b.textContent = role;
@@ -47,6 +56,14 @@ function paint() {
     code.textContent = theme.roles[role];
     label.append(b, code);
     li.append(sw, label);
+    return li;
+  }));
+
+  const warnings = statusWarnings(theme.roles);
+  $('cvd-warning').hidden = !warnings.length;
+  $('cvd-pairs').replaceChildren(...warnings.map((w) => {
+    const li = document.createElement('li');
+    li.textContent = warningText(w);
     return li;
   }));
 
@@ -149,6 +166,7 @@ wireDrop('drop-css', 'css-file', (text, name) => {
 });
 $('use-paste').addEventListener('click', () => useThemeText($('theme-paste').value, 'pasted text'));
 $('layout').addEventListener('change', paint);
+$('vision').addEventListener('change', paint);
 
 function download(text, type, name) {
   const url = URL.createObjectURL(new Blob([text], { type }));

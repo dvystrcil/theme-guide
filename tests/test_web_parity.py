@@ -4,6 +4,7 @@ import json
 import pathlib
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -11,6 +12,9 @@ from themeguide import roles
 from themeguide.targets import fluidd, orca
 
 ROOT = pathlib.Path(__file__).parent.parent
+sys.path.insert(0, str(ROOT / "tests"))
+import test_roles  # noqa: E402  (the colour-blindness simulation lives there)
+
 FIX = ROOT / "tests" / "fixtures"
 NODE = shutil.which("node")
 
@@ -37,6 +41,11 @@ class Parity(unittest.TestCase):
                     self.assertEqual(js["css"], fluidd.render(py))
                     self.assertEqual(js["cssLayout"], fluidd.render(py, layout=True))
                     self.assertEqual(js["orca"], orca.dumps(py))
+                    self.assertEqual(js["minDistance"], test_roles.MIN_DISTANCE)
+                    self.assertEqual(len(js["distances"]), 18)  # 6 pairs x 3 kinds
+                    for a, b, kind, d in js["distances"]:
+                        self.assertAlmostEqual(
+                            d, test_roles.simulated_distance(py["roles"][a], py["roles"][b], kind), places=6)
                     self.assertEqual(js["applied"], fluidd.apply(EXISTING, fluidd.render(py, layout=True)))
 
 

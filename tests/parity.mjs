@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { loadTheme, vscodeToRoles } from '../web/roles.js';
 import { render, apply } from '../web/fluidd.js';
+import { MIN_DISTANCE, STATUS, VISIONS, distance } from '../web/colorblind.js';
 import { dumps as orcaDumps } from '../web/orca.js';
 
 const [theme, existing] = process.argv.slice(2);
@@ -13,5 +14,8 @@ process.stdout.write(JSON.stringify({
   css: render(t),
   cssLayout: block,
   orca: orcaDumps(t),
+  minDistance: MIN_DISTANCE,
+  distances: VISIONS.filter((v) => v !== 'normal').flatMap((v) => STATUS.flatMap((a, i) => STATUS.slice(i + 1)
+    .map((b) => [a, b, v, distance(t.roles[a], t.roles[b], v)]))),
   applied: existing ? apply(readFileSync(existing, 'utf8'), block) : null,
 }));
