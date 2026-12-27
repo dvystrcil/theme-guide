@@ -3,7 +3,7 @@
   --tg-bg: #161614; --tg-fg: #ecebe6; --tg-muted: #9c9a92; --tg-line: #33322e;
   --tg-surface2: #1f1f1c; --tg-chrome: #1f1f1c; --tg-accent: #4fc39a; --tg-on-accent: #161614;
   --tg-link: #4fc39a; --tg-hover: #24372f; --tg-control: #3a3a36;
-  --tg-info: #2196f3; --tg-success: #4caf50; --tg-warning: #fb8c00; --tg-error: #ff5252;
+  --tg-info: #3c89e5; --tg-success: #00c894; --tg-warning: #ff950b; --tg-error: #f44933;
   --radius: 12px;
   color-scheme: dark;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -88,7 +88,7 @@ label[for] { display: block; font-size: .85rem; margin-top: .5rem; }
 .fl-slider { position: relative; height: 4px; border-radius: 2px; background: var(--tg-line); margin: .4rem 0; }
 .fl-slider span { position: absolute; inset: 0 auto 0 0; background: var(--tg-accent); border-radius: 2px; }
 .fl-slider b { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--tg-accent); }
-.fl-chip { font-size: .72rem; padding: .15rem .5rem; border-radius: 999px; color: #000; }
+.fl-chip { font-size: .72rem; padding: .15rem .5rem; border-radius: 999px; color: var(--on, #000); }  /* app.js sets --on per chip */
 .fl-chip.info { background: var(--tg-info); } .fl-chip.success { background: var(--tg-success); }
 .fl-chip.warning { background: var(--tg-warning); } .fl-chip.error { background: var(--tg-error); }
 .fl-text { margin: 0; }

@@ -2,7 +2,7 @@
 // or download an OrcaSlicer theme file.
 // Everything runs in the browser. Nothing leaves the page unless "Send to printer" is used,
 // and then only to the Moonraker address the user typed.
-import { ROLES, loadTheme, vscodeToRoles } from './roles.js';
+import { ROLES, bestTextOn, loadTheme, vscodeToRoles } from './roles.js';
 import { render, apply, START } from './fluidd.js';
 import { dumps as orcaDumps } from './orca.js';
 import { parseRef, importFromOpenVsx, loadTheme as loadVsixTheme, preselect } from './vsix.js';
@@ -28,6 +28,9 @@ function paint() {
   for (const role of ROLES) {
     const v = theme.roles[role];
     if (HEX6.test(v)) root.style.setProperty(`--tg-${role.replace(/_/g, '-')}`, v);  // roles.js only writes #rrggbb
+  }
+  for (const k of ['info', 'success', 'warning', 'error']) {
+    document.querySelector(`.fl-chip.${k}`).style.setProperty('--on', bestTextOn(theme.roles[k]));
   }
   root.dataset.type = theme.type;
   $('theme-name').textContent = `— ${theme.name} (${theme.type})`;
