@@ -44,6 +44,15 @@
       </details>
       <p class="hint">Where to find one: in VS Code, run <em>Developer: Generate Color Theme From Current Settings</em> and save the file. Or take <code>themes/*.json</code> from a theme extension.</p>
       <p id="theme-status" class="status" role="status"></p>
+      <div role="status">
+        <div class="cvd-warning" id="cvd-warning" hidden>
+          <p><strong><span aria-hidden="true">⚠</span> Warning: some status colours are hard to tell apart</strong></p>
+          <ul id="cvd-pairs"></ul>
+          <p>The number is the simulated distance between the two colours; under 10 is hard to tell apart.
+            Your theme is not changed. An app that uses it should show an icon or a label with each status colour.
+            To see the effect, use <a href="#vision">Show preview as</a>.</p>
+        </div>
+      </div>
 
       <h2><span class="step">2</span> Options</h2>
       <label class="check"><input type="checkbox" id="layout"> Macro buttons fit their label (layout layer)</label>
@@ -82,6 +91,16 @@
 
     <section class="panel preview-panel" aria-labelledby="h-preview">
       <h2 id="h-preview">Preview <span id="theme-name" class="muted"></span></h2>
+      <div class="vision">
+        <label for="vision">Show preview as</label>
+        <select id="vision">
+          <option value="normal">Normal vision</option>
+          <option value="protan">Protan (red-blind)</option>
+          <option value="deutan">Deutan (green-blind)</option>
+          <option value="tritan">Tritan (blue-blind)</option>
+        </select>
+        <span class="hint">A simulation, for this preview and the swatches only. The files keep the theme's colours.</span>
+      </div>
       <div class="fluidd" id="preview" aria-label="Fluidd-style preview">
         <div class="fl-appbar"><span class="fl-logo" aria-hidden="true"></span> My Printer <span class="fl-spacer"></span><span class="fl-pill">Idle</span></div>
         <div class="fl-body">

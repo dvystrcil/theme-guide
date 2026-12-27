@@ -80,7 +80,11 @@ passes.
 A simulation finds problems. It does not prove that the colours work for real
 people, and nobody has tested these with colour-blind users.
 
-An imported theme's own status colours are used as they are, with neither check.
+An imported theme's own status colours are used as they are. The web page checks their
+distance with the same simulation and the same minimum of 10, for normal vision too. It
+names each pair that is too close, and it can show the preview as protan, deutan or tritan.
+It never changes the exported files. The page does not check their contrast, and the
+command-line tools check neither.
 
 ## Why accent and link are separate
 

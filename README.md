@@ -22,7 +22,9 @@ VS Code theme (.json / .jsonc)  →  roles  →  target (Fluidd custom.css, Orca
 it yourself from `web/`). Paste a theme's link from
 [vscodethemes.com](https://vscodethemes.com/) or [Open VSX](https://open-vsx.org/?category=Themes),
 or a bare `publisher.extension`. The page downloads the extension from Open VSX and lets you pick a
-variant if it has several. You can also drop in a theme `.json`. Check the preview, then
+variant if it has several. You can also drop in a theme `.json`. The page warns you if the theme's
+status colours are hard to tell apart with colour blindness, and can show the preview that way
+([how it is checked](docs/roles.md#status-colours)). Check the preview, then
 download `custom.css`. The page can also send it straight to your printer. It reads the printer's
 current `custom.css` first and only adds or replaces the theme-guide block. To run the page
 yourself:
@@ -91,7 +93,11 @@ Microsoft's own products (**unverified**; check before adding it). Its tests are
 
 `tests/test_web_parity.py` runs the browser modules (`web/roles.js`, `web/fluidd.js`, `web/orca.js`) under Node
 and checks they give byte-identical results to the Python ones for every fixture, so the page and
-the CLI cannot drift apart. It is skipped when `node` is not installed.
+the CLI cannot drift apart. It also checks that the colour-blindness simulation in
+`web/colorblind.js` matches the one in `tests/test_roles.py`. It is skipped when `node` is not installed.
+
+`tests/web/colorblind.test.mjs` runs the real `web/app.js` on a small stand-in for the browser's DOM
+(`tests/web/fakepage.mjs`). It checks the warning, and that no preview mode changes a download.
 
 The fixtures in `tests/fixtures/` are synthetic themes written for this repo.
 The expected role values in the tests were worked out by hand from
