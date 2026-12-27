@@ -33,10 +33,54 @@ in `roles.py`, chosen by type.
 | `link` | links | `textLink.foreground` if **≥ 3:1** against `bg` → `accent` |
 | `hover` | row and item hover | `list.hoverBackground` → mix(bg, accent, 0.2) |
 | `control` | secondary buttons | `button.secondaryBackground` → mix(bg, fg, 0.15) |
-| `info` | | `terminal.ansiBlue` → builtin |
-| `success` | | `terminal.ansiGreen` → builtin |
-| `warning` | | `terminal.ansiYellow` → builtin |
-| `error` | | `errorForeground` → `terminal.ansiRed` → builtin |
+| `info` | neutral notice | `terminal.ansiBlue` → builtin |
+| `success` | it worked | `terminal.ansiGreen` → builtin |
+| `warning` | needs attention | `terminal.ansiYellow` → builtin |
+| `error` | it failed | `errorForeground` → `terminal.ansiRed` → builtin |
+
+## Status colours
+
+**Colour is never the only signal.** About 1 in 12 men are colour-blind, and an
+imported theme can replace the colours below with any others. So every app that
+uses these roles must follow these rules
+([WCAG 2.2 SC 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)):
+
+- Pair each status colour with an icon that has its own shape, or with a text label.
+  Four dots of the same shape in different colours do not count.
+- In charts, label lines and bars directly. Where labels do not fit, vary the line
+  style or the marker shape as well as the colour.
+
+The built-in values are only the second line of defence:
+
+| Role | Dark | Light |
+|---|---|---|
+| `info` | `#3c89e5` | `#1989e9` |
+| `success` | `#00c894` | `#186a02` |
+| `warning` | `#ff950b` | `#c27400` |
+| `error` | `#f44933` | `#ce0b45` |
+
+`tests/test_roles.py` checks two things in both palettes:
+
+- **Contrast:** each one reaches 3:1 against `bg`
+  ([SC 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)).
+  That is enough for icons and marks. Body text needs 4.5:1, which `info` and
+  `warning` do not reach on light, so write status text in `fg`.
+- **Distance:** each pair stays at least **10** apart under simulated protan, deutan
+  and tritan colour blindness. The unit is OKLab distance × 100, after the
+  [Machado 2009](https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html)
+  simulation at full severity.
+
+**Why 10.** It is a project choice, not a standard. The old green and red were 2.6
+apart under deutan simulation. Light palettes have little room: a sampled search
+(recognisable blue, green, orange and red; 3:1 for all, 4.5:1 for `success` and
+`error`) found nothing much above 12, and only with a near-black green. 10 keeps
+the hues recognisable. The values are close to the smallest change from the old ones that
+passes.
+
+A simulation finds problems. It does not prove that the colours work for real
+people, and nobody has tested these with colour-blind users.
+
+An imported theme's own status colours are used as they are, with neither check.
 
 ## Why accent and link are separate
 

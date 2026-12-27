@@ -73,6 +73,7 @@ These come from untangling a community Fluidd theme. Each one fixes a problem we
 | **Dark and light both**, chosen by the theme's `type`. | A dark-only theme leaves light mode half-styled. |
 | **Files only.** Never restore an app's settings database to install a theme. | A restore overwrites the user's own settings. |
 | **Every colour is parsed and re-written as `#rrggbb`.** Anything else in a theme is ignored. | A theme file is untrusted input that ends up in CSS. |
+| **Color is never the only signal.** Every status colour comes with an icon, a label or a shape ([how](docs/roles.md#status-colours)). | About 1 in 12 men are colour-blind, and an imported theme can bring any colours. |
 | **Accent and link must reach 3:1 contrast** against the background, or the next candidate is used. | Some themes have button colours that vanish into the background. |
 
 ## Tests
